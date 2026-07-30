@@ -242,8 +242,11 @@ local function CreateMover(parent, name, text, overlay, snapOffset, postdrag, sh
 end
 
 function E:CalculateMoverPoints(mover, nudgeX, nudgeY)
+	if not mover or type(mover.GetCenter) ~= "function" then return end
+
 	local screenWidth, screenHeight, screenCenter = E.UIParent:GetRight(), E.UIParent:GetTop(), E.UIParent:GetCenter()
 	local x, y = mover:GetCenter()
+	if not (screenWidth and screenHeight and screenCenter and x and y) then return end
 
 	local LEFT = screenWidth / 3
 	local RIGHT = screenWidth * 2 / 3

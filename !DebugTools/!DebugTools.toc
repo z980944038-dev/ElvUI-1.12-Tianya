@@ -1,13 +1,20 @@
 ## Interface: 11200
-## Title: !DebugTools
-## Notes: Tools for developing addons (Blizzard UI Debug Tools)
-## Author: Blizzard Entertainment
+## Title: !DebugTools（天涯助手移植）
+## Notes: 天涯助手移植维护的 Lua 错误记录、查看与完整导出工具，基于 Blizzard UI Debug Tools。
+## Author: Blizzard Entertainment; 天涯助手移植维护
 ## Special Thanks: Iriel, Kirov, Esamynn
-## Version: 1.0
+## Version: 1.10
+## X-Website: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Repository: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Tianya-Release: 1.0.0-beta.1
+## X-Tianya-Download: https://wwbhr.lanzoup.com/b01d6zw69e
+## X-Tianya-Download-Password: 5ty5
 ## Dependencies: !Compatibility
 ## LoadOnDemand: 1
+## SavedVariables: DebugToolsErrorHistory, DebugToolsErrorState
 
 Compatibility.lua
 Dump.lua
 Blizzard_DebugTools.lua
 Blizzard_DebugTools.xml
+ErrorRecorder.lua

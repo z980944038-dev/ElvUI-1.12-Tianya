@@ -39,35 +39,41 @@ E.Options.args = {
 		name = L["Version"]..format(": |cff99ff33%s|r", E.version),
 		width = "full"
 	},
-	LoginMessage = {
+	TianyaMaintainer = {
 		order = 2,
+		type = "description",
+		name = "|cff00bfff天涯助手移植维护版|r\n维护仓库: https://github.com/z980944038-dev/ElvUI-1.12-Tianya\n天涯助手下载: https://wwbhr.lanzoup.com/b01d6zw69e  密码: 5ty5",
+		width = "full"
+	},
+	LoginMessage = {
+		order = 3,
 		type = "toggle",
 		name = L["Login Message"],
 		get = function(info) return E.db.general.loginmessage end,
 		set = function(info, value) E.db.general.loginmessage = value end
 	},
 	ToggleTutorial = {
-		order = 3,
+		order = 4,
 		type = "execute",
 		name = L["Toggle Tutorials"],
 		func = function() E:Tutorials(true) E:ToggleConfig() end
 	},
 	Install = {
-		order = 4,
+		order = 5,
 		type = "execute",
 		name = L["Install"],
 		desc = L["Run the installation process."],
 		func = function() E:Install() E:ToggleConfig() end
 	},
 	ToggleAnchors = {
-		order = 5,
+		order = 6,
 		type = "execute",
 		name = L["Toggle Anchors"],
 		desc = L["Unlock various elements of the UI to be repositioned."],
 		func = function() E:ToggleConfigMode() end
 	},
 	ResetAllMovers = {
-		order = 6,
+		order = 7,
 		type = "execute",
 		name = L["Reset Anchors"],
 		desc = L["Reset all frames to their original positions."],

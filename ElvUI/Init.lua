@@ -1,5 +1,24 @@
 ElvUI = {}
 
+-- !Libs\!MyLib overwrites string.split with a table-returning helper whose
+-- argument order differs from the WoW API. ElvUI expects WoW's delimiter-first
+-- multi-return behavior, so restore it before any ElvUI module caches strsplit.
+local function ElvUIStringSplit(delimiter, text, limit)
+	if type(delimiter) ~= "string" and type(delimiter) ~= "number" then return nil end
+	if type(text) ~= "string" and type(text) ~= "number" then return nil end
+	text = tostring(text)
+	limit = tonumber(limit)
+	if limit and limit <= 1 then return text end
+
+	local startPos, endPos = string.find(text, delimiter, 1, true)
+	if not startPos then return text end
+
+	return string.sub(text, 1, startPos - 1), ElvUIStringSplit(delimiter, string.sub(text, endPos + 1), limit and (limit - 1))
+end
+
+string.split = ElvUIStringSplit
+strsplit = ElvUIStringSplit
+
 --Cache global variables
 --Lua functions
 local _G = _G
@@ -163,7 +182,7 @@ function AddOn:ToggleConfig(msg)
 				self:Print("|cffff0000Error -- Addon 'ElvUI_Config' not found or is disabled.|r")
 				return
 			end
-			if GetAddOnMetadata("ElvUI_Config", "Version") ~= "1.01" then
+			if GetAddOnMetadata("ElvUI_Config", "Version") ~= "1.10" then
 				self:StaticPopup_Show("CLIENT_UPDATE_REQUEST")
 			end
 		else

@@ -1,44 +1,38 @@
-**Description**
-<!--- Please give a short description of the issue here -->
+# 问题报告
 
+## 基本信息
 
-**Version Number**
-<!--- Provide the version number here (the actual number, do not say "latest") -->
+- 天涯助手 ElvUI 发布版本：
+- WoW 客户端版本与构建号：
+- ClassicAPI 版本（未安装请填写“未安装”）：
+- 操作系统：
 
+## 问题说明
 
-**Steps to Reproduce**
-<!--- Provide all the steps necessary to reproduce the problem -->
-1. Step 1
-2. Step 2
-3. Step 3
-4. Step 4
+请准确说明发生了什么，以及预期行为是什么。
 
+## 复现步骤
 
-**Expected Behavior**
-<!--- Tell us what should happen -->
+1.
+2.
+3.
 
+## 插件排查
 
-**Actual Behavior**
-<!--- Tell us what happens instead -->
+- [ ] 仅启用本仓库插件时仍可复现。
+- [ ] 已执行 `/reload` 后重新测试。
+- [ ] 已确认没有同时安装同名插件的其他版本。
 
+其他已启用插件及版本：
 
-**Only ElvUI Enabled**
-<!--- Please provide information about whether or not you can reproduce it -->
-<!--- when ElvUI is the only addon enabled -->
+## DebugTools 完整错误导出
 
+请粘贴 `!DebugTools` 导出的完整文本，不要只提供最后一行。
 
-**Blizzard Issue?**
-<!--- Please test if you can reproduce the issue with 0 addons enabled -->
-<!--- Include screenshot of how it looks if possible -->
-
-
-**Additional Information**
-<!--- Please provide any additional information here -->
-
-
-**Error Log**
-<!--- If you received an error then please post it in the empty space below, -->
-<!--- so that the error is wrapped in the 3 backquotes (before and after) -->
-```
+```text
 
 ```
+
+## 截图或补充信息
+
+上传前请遮盖账号、角色、服务器地址及其他隐私信息。

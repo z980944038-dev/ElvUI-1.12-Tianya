@@ -2,4 +2,5 @@
 	<Script file="luaAPI.lua"/>
 	<Include file="..\libs\libs.xml"/>
 	<Script file="wowAPI.lua"/>
+	<Script file="classicAPI.lua"/>
 </Ui>

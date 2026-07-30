@@ -1,7 +1,13 @@
 ## Interface: 11200
-## Title: !Compatibility
-## Notes: Compatibility functions for Vanilla
-## Version: 1.0
+## Title: !Compatibility（天涯助手移植）
+## Notes: 天涯助手维护的 WoW 1.12 插件兼容层，为本仓库 ElvUI 系列提供新版 API 适配。
+## Author: Original contributors; 天涯助手移植维护
+## Version: 1.10
+## X-Website: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Repository: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Tianya-Release: 1.0.0-beta.1
+## X-Tianya-Download: https://wwbhr.lanzoup.com/b01d6zw69e
+## X-Tianya-Download-Password: 5ty5
 
 errorHandler.lua
 api\api.xml

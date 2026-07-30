@@ -22,13 +22,13 @@ E.PopupDialogs = {}
 E.StaticPopup_DisplayedFrames = {}
 
 E.PopupDialogs["ELVUI_UPDATE_AVAILABLE"] = {
-	text = L["ElvUI is five or more revisions out of date. You can download the newest version from https://github.com/ElvUI-TBC/ElvUI/"],
+	text = L["ElvUI is five or more revisions out of date. You can download the newest version from https://github.com/z980944038-dev/ElvUI-1.12-Tianya/"],
 	hasEditBox = 1,
 	OnShow = function()
 		this.editBox:SetAutoFocus(false)
 		this.editBox.width = this.editBox:GetWidth()
 		E:Width(this.editBox, 220)
-		this.editBox:SetText("https://github.com/ElvUI-Vanilla/ElvUI")
+		this.editBox:SetText("https://github.com/z980944038-dev/ElvUI-1.12-Tianya")
 		this.editBox:HighlightText()
 	end,
 	OnHide = function()
@@ -45,8 +45,8 @@ E.PopupDialogs["ELVUI_UPDATE_AVAILABLE"] = {
 		this:GetParent():Hide()
 	end,
 	EditBoxOnTextChanged = function()
-		if this:GetText() ~= "https://github.com/ElvUI-Vanilla/ElvUI" then
-			this:SetText("https://github.com/ElvUI-Vanilla/ElvUI")
+		if this:GetText() ~= "https://github.com/z980944038-dev/ElvUI-1.12-Tianya" then
+			this:SetText("https://github.com/z980944038-dev/ElvUI-1.12-Tianya")
 		end
 		this:HighlightText()
 		this:ClearFocus()

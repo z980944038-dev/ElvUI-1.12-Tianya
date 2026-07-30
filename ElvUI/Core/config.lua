@@ -187,7 +187,10 @@ end
 
 function E:NudgeMover(nudgeX, nudgeY)
 	local mover = ElvUIMoverNudgeWindow.child
+	if not mover then return end
+
 	local x, y, point = E:CalculateMoverPoints(mover, nudgeX, nudgeY)
+	if not (x and y and point) then return end
 
 	mover:ClearAllPoints()
 	E:Point(mover, mover.positionOverride or point, E.UIParent, mover.positionOverride and "BOTTOMLEFT" or point, x, y)
@@ -198,8 +201,11 @@ function E:NudgeMover(nudgeX, nudgeY)
 end
 
 function E:UpdateNudgeFrame(mover, x, y)
+	if not mover then return end
+
 	if not (x and y) then
 		x, y = E:CalculateMoverPoints(mover)
+		if not (x and y) then return end
 	end
 
 	x = E:Round(x, 0)
@@ -212,9 +218,14 @@ function E:UpdateNudgeFrame(mover, x, y)
 	ElvUIMoverNudgeWindowHeader.title:SetText(mover.textString)
 end
 
-function E:AssignFrameToNudge()
-	ElvUIMoverNudgeWindow.child = self
-	E:UpdateNudgeFrame(self)
+function E.AssignFrameToNudge(mover)
+	-- WoW 1.12 script handlers expose their frame through the global `this`
+	-- and do not reliably pass it as the first Lua argument.
+	mover = mover or this
+	if not mover then return end
+
+	ElvUIMoverNudgeWindow.child = mover
+	E:UpdateNudgeFrame(mover)
 end
 
 function E:CreateMoverPopup()
@@ -449,9 +460,10 @@ function E:CreateMoverPopup()
 	E:Point(resetButton, "TOP", nudgeFrame, "CENTER", 0, 2)
 	E:Size(resetButton, 100, 25)
 	resetButton:SetScript("OnClick", function()
-		if(ElvUIMoverNudgeWindow.child.textString) then
-			E:ResetMovers(ElvUIMoverNudgeWindow.child.textString)
-			E:UpdateNudgeFrame(ElvUIMoverNudgeWindow.child)
+		local mover = ElvUIMoverNudgeWindow.child
+		if mover and mover.textString then
+			E:ResetMovers(mover.textString)
+			E:UpdateNudgeFrame(mover)
 		end
 	end)
 	S:HandleButton(resetButton)

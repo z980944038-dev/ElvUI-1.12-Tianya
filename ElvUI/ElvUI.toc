@@ -1,8 +1,13 @@
-﻿## Interface: 11200
-## Author: Elv, Bunny
-## Version: 0.85
-## Title: |cff175581E|r|cffC4C4C4lvUI|r
-## Notes: User Interface replacement AddOn for World of Warcraft.
+## Interface: 11200
+## Author: Elv, Bunny; 天涯助手移植维护
+## Version: 1.00
+## Title: |cff175581E|r|cffC4C4C4lvUI|r（天涯助手移植）
+## Notes: 面向 WoW 1.12.1 的 ElvUI 界面整合包，由天涯助手持续移植、修复与维护。
+## X-Website: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Repository: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Tianya-Release: 1.0.0-beta.1
+## X-Tianya-Download: https://wwbhr.lanzoup.com/b01d6zw69e
+## X-Tianya-Download-Password: 5ty5
 ## SavedVariables: ElvDB, ElvPrivateDB, GAME_LOCALE
 ## SavedVariablesPerCharacter: ElvCharacterDB
 ## Dependencies: !Compatibility

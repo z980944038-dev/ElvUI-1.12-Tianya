@@ -1067,7 +1067,9 @@ function CH:SetupChat()
 		HookScript(editbox, "OnEditFocusLost", function() if LeftChatPanel.editboxforced then LeftChatPanel.editboxforced = nil if LeftChatPanel:IsShown() then LeftChatToggleButton:GetScript("OnLeave")(LeftChatToggleButton) end end this.historyIndex = 0 this:Hide() end)
 
 		for _, text in pairs(ElvCharacterDB.ChatEditHistory) do
-			editbox:AddHistoryLine(text)
+			if type(text) == "string" and text ~= "" then
+				editbox:AddHistoryLine(text)
+			end
 		end
 		editbox.isSkinned = true
 	end
@@ -1349,10 +1351,13 @@ function CH:DisplayChatHistory()
 		for i = 1, getn(data) do
 			d = data[i]
 			if type(d) == "table" then
-				CH.timeOverride = d[51]
-				for _, messageType in pairs(chat.messageTypeList) do
-					if gsub(strsub(d[50],10),"_INFORM","") == messageType then
-						CH:ChatFrame_OnEvent(chat,d[50],d[1],d[2],d[3],d[4],d[5],d[6],d[7],d[8],d[9],d[10])
+				local message = d[50]
+				if type(message) == "string" and chat and chat.messageTypeList then
+					CH.timeOverride = d[51]
+					for _, messageType in pairs(chat.messageTypeList) do
+						if gsub(strsub(message,10),"_INFORM","") == messageType then
+							CH:ChatFrame_OnEvent(chat,message,d[1],d[2],d[3],d[4],d[5],d[6],d[7],d[8],d[9],d[10])
+						end
 					end
 				end
 			end

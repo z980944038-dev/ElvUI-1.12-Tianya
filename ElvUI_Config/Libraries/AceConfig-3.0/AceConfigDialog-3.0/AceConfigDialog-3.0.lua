@@ -149,6 +149,8 @@ end
 
 --gets an option from a given group, checking plugins
 local function GetSubOption(group, key)
+	if not group then return end
+
 	if type(key) == "table" then
 		key = key[1]
 	end
@@ -200,6 +202,8 @@ local allIsLiteral = {
 --function refs are called with an info arg
 --every other type is returned
 local function GetOptionsMemberValue(membername, option, options, path, appName, ...)
+	if not option then return end
+
 	--get definition for the member
 	local inherits = isInherited[membername]
 
@@ -214,6 +218,7 @@ local function GetOptionsMemberValue(membername, option, options, path, appName,
 		end
 		for i = 1, getn(path) do
 			group = GetSubOption(group, path[i])
+			if not group then break end
 			if group[membername] ~= nil then
 				member = group[membername]
 			end
@@ -1455,6 +1460,14 @@ end
 local function TreeOnButtonEnter(widget, event, uniquevalue, button)
 	local user = widget:GetUserDataTable()
 	if not user then return end
+	-- On the 1.12 client some hooked AceGUI/GameTooltip combinations lose the
+	-- final callback argument and pass the option key (for example "plugins")
+	-- where the button frame is expected.  The original event frame is still
+	-- available through the 1.12 global `this`.
+	if not button or type(button) == "string" then
+		button = this
+	end
+	if not button or type(button) == "string" then return end
 	local options = user.options
 	local option = user.option
 	local path = user.path
@@ -1477,12 +1490,9 @@ local function TreeOnButtonEnter(widget, event, uniquevalue, button)
 	local name = GetOptionsMemberValue("name", group, options, feedpath, appName)
 	local desc = GetOptionsMemberValue("desc", group, options, feedpath, appName)
 
-	GameTooltip:SetOwner(button, "ANCHOR_NONE")
-	if widget.type == "TabGroup" then
-		GameTooltip:SetPoint("BOTTOM",button,"TOP")
-	else
-		GameTooltip:SetPoint("LEFT",button,"RIGHT")
-	end
+	-- Let the 1.12 tooltip owner choose the point.  Explicit SetPoint calls
+	-- conflict with tooltip addons that replace GameTooltip:SetOwner.
+	GameTooltip:SetOwner(button, widget.type == "TabGroup" and "ANCHOR_TOP" or "ANCHOR_RIGHT")
 
 	GameTooltip:SetText(name, 1, .82, 0, 1)
 
@@ -1582,7 +1592,16 @@ function AceConfigDialog:FeedGroup(appName,options,container,rootframe,path, isR
 
 	for i = 1, getn(path) do
 		local v = path[i]
-		group = GetSubOption(group, v)
+		local nextGroup = GetSubOption(group, v)
+		if not nextGroup or type(nextGroup) ~= "table" or nextGroup.type ~= "group" then
+			-- Plugin updates can leave a saved selection pointing at a removed
+			-- group.  Stay on the nearest valid parent and discard the stale tail.
+			while getn(path) >= i do
+				tremove(path)
+			end
+			break
+		end
+		group = nextGroup
 		inline = inline or pickfirstset(group.dialogInline,group.guiInline,group.inline, false)
 		parenttype = grouptype
 		grouptype = group.childGroups
@@ -1594,7 +1613,7 @@ function AceConfigDialog:FeedGroup(appName,options,container,rootframe,path, isR
 
 	--check if the group has child groups
 	local hasChildGroups
-	for k, v in pairs(group.args) do
+	for k, v in pairs(group.args or {}) do
 		if v.type == "group" and not pickfirstset(v.dialogInline,v.guiInline,v.inline, false) and not CheckOptionHidden(v, options, path, appName) then
 			hasChildGroups = true
 		end
@@ -1857,11 +1876,23 @@ function AceConfigDialog:Open(appName, container, ...)
 		tinsert(path, arg[n])
 	end
 
-	local option = options
-	if type(container) == "table" and container.type == "BlizOptionsGroup" and getn(path) > 0 then
-		for i = 1, getn(path) do
-			option = options.args[path[i]]
+	-- Saved dialog status may point at a group removed by a plugin update.
+	-- Validate the complete path before FeedGroup traverses it; if a segment is
+	-- stale, keep the nearest valid parent instead of indexing a nil option.
+	local validGroup = options
+	for i = 1, getn(path) do
+		local nextGroup = GetSubOption(validGroup, path[i])
+		if not nextGroup then
+			while getn(path) >= i do
+				tremove(path)
+			end
+			break
 		end
+		validGroup = nextGroup
+	end
+
+	local option = validGroup
+	if type(container) == "table" and container.type == "BlizOptionsGroup" and getn(path) > 0 then
 		name = format("%s - %s", name, GetOptionsMemberValue("name", option, options, path, appName))
 	end
 

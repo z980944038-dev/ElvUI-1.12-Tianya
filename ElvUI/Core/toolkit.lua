@@ -45,22 +45,26 @@ local function GetTemplate(t, isUnitFrameElement)
 end
 
 function E:Size(frame, width, height)
+	if not frame then return end
 	assert(width)
 	frame:SetWidth(E:Scale(width))
 	frame:SetHeight(E:Scale(height or width))
 end
 
 function E:Width(frame, width)
+	if not frame then return end
 	assert(width)
 	frame:SetWidth(E:Scale(width))
 end
 
 function E:Height(frame, height)
+	if not frame then return end
 	assert(height)
 	frame:SetHeight(E:Scale(height))
 end
 
 function E:Point(obj, arg1, arg2, arg3, arg4, arg5)
+	if not obj then return end
 	if arg2 == nil then arg2 = obj:GetParent() end
 
 	if type(arg2)=="number" then arg2 = E:Scale(arg2) end
@@ -72,6 +76,7 @@ function E:Point(obj, arg1, arg2, arg3, arg4, arg5)
 end
 
 function E:SetOutside(obj, anchor, xOffset, yOffset, anchor2)
+	if not obj then return end
 	xOffset = xOffset or E.Border
 	yOffset = yOffset or E.Border
 	anchor = anchor or obj:GetParent()
@@ -86,6 +91,7 @@ function E:SetOutside(obj, anchor, xOffset, yOffset, anchor2)
 end
 
 function E:SetInside(obj, anchor, xOffset, yOffset, anchor2)
+	if not obj then return end
 	xOffset = xOffset or E.Border
 	yOffset = yOffset or E.Border
 	anchor = anchor or obj:GetParent()
@@ -100,6 +106,7 @@ function E:SetInside(obj, anchor, xOffset, yOffset, anchor2)
 end
 
 function E:SetTemplate(f, t, glossTex, ignoreUpdates, forcePixelMode, isUnitFrameElement)
+	if not f then return end
 	GetTemplate(t, isUnitFrameElement)
 
 	if t then
@@ -184,6 +191,7 @@ function E:SetTemplate(f, t, glossTex, ignoreUpdates, forcePixelMode, isUnitFram
 end
 
 function E:CreateBackdrop(f, t, tex, ignoreUpdates, forcePixelMode, isUnitFrameElement)
+	if not f then return end
 	if not t then t = "Default" end
 
 	local parent = f.IsObjectType and f:IsObjectType("Texture") and f:GetParent() or f
@@ -235,6 +243,7 @@ function E:Kill(object)
 end
 
 function E:StripTextures(object, kill, alpha)
+	if not object then return end
 	if object:IsObjectType("Texture") then
 		if kill then
 			E:Kill(object)
@@ -288,6 +297,7 @@ function E:FontTemplate(fs, font, fontSize, fontStyle)
 end
 
 function E:StyleButton(button, noHover, noPushed, noChecked)
+	if not button then return end
 	if button.SetHighlightTexture and not button.hover and not noHover then
 		local hover = button:CreateTexture()
 		hover:SetTexture(1, 1, 1, 0.3)

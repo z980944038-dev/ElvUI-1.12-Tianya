@@ -1,0 +1,18 @@
+## Interface: 11200
+## Author: Benik; 天涯助手移植维护
+## Version: 2.30
+## Title: |cff175581E|r|cffC4C4C4lvUI|r |cff175581L|r|cffC4C4C4ocation|r |cff175581P|r|cffC4C4C4lus|r（天涯助手移植）
+## Notes: 面向 WoW 1.12.1 的 ElvUI 区域、坐标和信息文字扩展，由天涯助手移植、修复与维护。
+## X-Website: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Repository: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Tianya-Release: 1.0.0-beta.1
+## X-Tianya-Download: https://wwbhr.lanzoup.com/b01d6zw69e
+## X-Tianya-Download-Password: 5ty5
+## RequiredDeps: ElvUI
+## OptionalDeps: LibTourist-3.0
+## DefaultState: Enabled
+
+Libraries\Load_Libraries.xml
+Locales\Load_Locales.xml
+ElvUI_LocPlus.lua
+Config\Load_Config.xml

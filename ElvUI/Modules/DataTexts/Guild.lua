@@ -71,6 +71,23 @@ local onlinestatus = {
 	[2] = format(onlinestatusstring, L["DND"]),
 }
 
+local localizedClassTokens = {}
+if LOCALIZED_CLASS_NAMES_MALE then
+	for token, localizedName in pairs(LOCALIZED_CLASS_NAMES_MALE) do
+		localizedClassTokens[localizedName] = token
+	end
+end
+if LOCALIZED_CLASS_NAMES_FEMALE then
+	for token, localizedName in pairs(LOCALIZED_CLASS_NAMES_FEMALE) do
+		localizedClassTokens[localizedName] = token
+	end
+end
+
+local fallbackClassColor = RAID_CLASS_COLORS.PRIEST or {r = 1, g = 1, b = 1}
+local function GetClassColor(classToken)
+	return (CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[classToken]) or RAID_CLASS_COLORS[classToken] or fallbackClassColor
+end
+
 local function BuildGuildTable()
 	wipe(guildTable)
 	local _, name, rank, rankIndex, level, zone, note, officernote, connected, status, englishClass
@@ -80,7 +97,7 @@ local function BuildGuildTable()
 		name, rank, rankIndex, level, englishClass, zone, note, officernote, connected, status = GetGuildRosterInfo(i)
 		if not name then break end
 		if englishClass then
-			englishClass = upper(englishClass)
+			englishClass = localizedClassTokens[englishClass] or upper(englishClass)
 		end
 		if connected then
 			guildTable[getn(guildTable) + 1] = {name, rank, level, zone, note, officernote, connected, onlinestatus[status], englishClass, rankIndex}
@@ -163,7 +180,7 @@ local function OnClick()
 		for i = 1, getn(guildTable) do
 			info = guildTable[i]
 			if info[7] and info[1] ~= E.myname then
-				classc, levelc = (CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[info[9]]) or RAID_CLASS_COLORS[info[9]], GetQuestDifficultyColor(info[3])
+				classc, levelc = GetClassColor(info[9]), GetQuestDifficultyColor(info[3])
 				if not info[11] then
 					menuCountInvites = menuCountInvites + 1
 					menuList[2].menuList[menuCountInvites] = {text = format(levelNameString, levelc.r*255, levelc.g*255, levelc.b*255, info[3], classc.r*255, classc.g*255, classc.b*255, info[1], ""), arg1 = info[1],notCheckable = true, func = inviteClick}
@@ -215,7 +232,7 @@ local function OnEnter(self, _, noUpdate)
 
 		info = guildTable[i]
 		if GetRealZoneText() == info[4] then zonec = activezone else zonec = inactivezone end
-		classc, levelc = (CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[info[9]]) or RAID_CLASS_COLORS[info[9]], GetQuestDifficultyColor(info[3])
+		classc, levelc = GetClassColor(info[9]), GetQuestDifficultyColor(info[3])
 
 		if IsShiftKeyDown() then
 			DT.tooltip:AddDoubleLine(format(nameRankString, info[1], info[2]), info[4], classc.r, classc.g, classc.b, zonec.r, zonec.g, zonec.b)

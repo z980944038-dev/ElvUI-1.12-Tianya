@@ -1,0 +1,14 @@
+## Interface: 11200
+## Author: Doc309; 天涯助手移植维护
+## Version: 2.20
+## Title: |cff175581E|r|cffC4C4C4lvUI|r |cff175581B|r|cffC4C4C4ag|r |cff175581C|r|cffC4C4C4ontrol|r（天涯助手移植）
+## Notes: 面向 WoW 1.12.1 的 ElvUI 背包控制扩展，由天涯助手移植、修复与维护。
+## X-Website: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Repository: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Tianya-Release: 1.0.0-beta.1
+## X-Tianya-Download: https://wwbhr.lanzoup.com/b01d6zw69e
+## X-Tianya-Download-Password: 5ty5
+## RequiredDeps: ElvUI
+
+Locales\Load_Locales.xml
+ElvUI_BagControl.lua

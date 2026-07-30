@@ -75,13 +75,17 @@ local function LoadSkin()
 				local buttonHighlight = _G["DropDownList"..i.."Button"..j.."Highlight"]
 				local colorSwatch = _G["DropDownList"..i.."Button"..j.."ColorSwatch"]
 
-				button:SetFrameLevel(buttonBackdrop:GetFrameLevel() + 1)
-
-				buttonHighlight:SetTexture(1, 1, 1, 0.3)
-				buttonHighlight:SetAllPoints(button)
-
-				colorSwatch:SetFrameLevel(button:GetFrameLevel() + 2)
-				S:HandleColorSwatch(colorSwatch, 14)
+				if button and buttonBackdrop then
+					button:SetFrameLevel(buttonBackdrop:GetFrameLevel() + 1)
+				end
+				if buttonHighlight and button then
+					buttonHighlight:SetTexture(1, 1, 1, 0.3)
+					buttonHighlight:SetAllPoints(button)
+				end
+				if colorSwatch and button then
+					colorSwatch:SetFrameLevel(button:GetFrameLevel() + 2)
+					S:HandleColorSwatch(colorSwatch, 14)
+				end
 
 				if i == 1 then
 					E:Point(buttonHighlight, "TOPLEFT", button, "TOPLEFT", -8, 0)
@@ -111,9 +115,13 @@ local function LoadSkin()
 				local button = _G["L_DropDownList"..i.."Button"..j]
 				local buttonHighlight = _G["L_DropDownList"..i.."Button"..j.."Highlight"]
 
-				button:SetFrameLevel(buttonBackdrop:GetFrameLevel() + 1)
-				buttonHighlight:SetTexture(1, 1, 1, 0.3)
-				buttonHighlight:SetAllPoints(button)
+				if button and buttonBackdrop then
+					button:SetFrameLevel(buttonBackdrop:GetFrameLevel() + 1)
+				end
+				if buttonHighlight and button then
+					buttonHighlight:SetTexture(1, 1, 1, 0.3)
+					buttonHighlight:SetAllPoints(button)
+				end
 
 				if i == 2 then
 					E:Point(buttonHighlight, "TOPLEFT", button, "TOPLEFT", -8, 0)
@@ -124,8 +132,8 @@ local function LoadSkin()
 	end)
 
 	-- Kill the nVidia logo
-	local _, _, nVidiaLogo = OptionsFrame:GetRegions()
-	if nVidiaLogo:GetObjectType() == "Texture" then
+	local _, _, nVidiaLogo = OptionsFrame and OptionsFrame:GetRegions()
+	if nVidiaLogo and nVidiaLogo:GetObjectType() == "Texture" then
 		E:Kill(nVidiaLogo)
 	end
 
@@ -137,23 +145,24 @@ local function LoadSkin()
 		local wideBox = _G["StaticPopup"..i.."WideEditBox"]
 
 		E:SetTemplate(staticPopup, "Transparent")
-
-		itemFrameBox:DisableDrawLayer("BACKGROUND")
-
-		S:HandleEditBox(itemFrameBox)
-		E:Point(itemFrameBox.backdrop, "TOPLEFT", -2, -4)
-		E:Point(itemFrameBox.backdrop, "BOTTOMRIGHT", 2, 4)
-
-		E:StripTextures(closeButton)
-		S:HandleCloseButton(closeButton)
-
-		local _, _, _, _, _, _, _, region = wideBox:GetRegions()
-		if region then
-			region:Hide()
+		if itemFrameBox then
+			itemFrameBox:DisableDrawLayer("BACKGROUND")
+			S:HandleEditBox(itemFrameBox)
+			if itemFrameBox.backdrop then
+				E:Point(itemFrameBox.backdrop, "TOPLEFT", -2, -4)
+				E:Point(itemFrameBox.backdrop, "BOTTOMRIGHT", 2, 4)
+			end
 		end
-		 --select(8, wideBox:GetRegions()):Hide()
-		S:HandleEditBox(wideBox)
-		E:Height(wideBox, 22)
+		if closeButton then
+			E:StripTextures(closeButton)
+			S:HandleCloseButton(closeButton)
+		end
+		if wideBox then
+			local _, _, _, _, _, _, _, region = wideBox:GetRegions()
+			if region then region:Hide() end
+			S:HandleEditBox(wideBox)
+			E:Height(wideBox, 22)
+		end
 
 		for j = 1, 2 do
 			S:HandleButton(_G["StaticPopup"..i.."Button"..j])
@@ -189,12 +198,12 @@ local function LoadSkin()
 	for i = 1, getn(BlizzardHeader) do
 		local title = _G[BlizzardHeader[i].."Header"]
 		if title then
-			title:SetTexture("")
-			title:ClearAllPoints()
+			if title.SetTexture then title:SetTexture("") elseif title.SetText then title:SetText("") end
+			if title.ClearAllPoints then title:ClearAllPoints() end
 			if title == _G["GameMenuFrameHeader"] then
 				E:Point(title, "TOP", GameMenuFrame, 0, 7)
 			else
-				E:Point(title, "TOP", BlizzardHeader[i], 0, 0)
+				E:Point(title, "TOP", _G[BlizzardHeader[i]], 0, 0)
 			end
 		end
 	end
@@ -223,18 +232,28 @@ local function LoadSkin()
 	end
 
 	-- if a button position is not really where we want, we move it here
-	OptionsFrameCancel:ClearAllPoints()
-	E:Point(OptionsFrameCancel, "BOTTOMLEFT",OptionsFrame,"BOTTOMRIGHT",-105,15)
-	OptionsFrameOkay:ClearAllPoints()
-	E:Point(OptionsFrameOkay, "RIGHT",OptionsFrameCancel,"LEFT",-4,0)
-	SoundOptionsFrameOkay:ClearAllPoints()
-	E:Point(SoundOptionsFrameOkay, "RIGHT",SoundOptionsFrameCancel,"LEFT",-4,0)
-	UIOptionsFrameOkay:ClearAllPoints()
-	E:Point(UIOptionsFrameOkay, "RIGHT",UIOptionsFrameCancel,"LEFT", -4,0)
+	if OptionsFrameCancel and OptionsFrame then
+		OptionsFrameCancel:ClearAllPoints()
+		E:Point(OptionsFrameCancel, "BOTTOMLEFT", OptionsFrame, "BOTTOMRIGHT", -105, 15)
+	end
+	if OptionsFrameOkay and OptionsFrameCancel then
+		OptionsFrameOkay:ClearAllPoints()
+		E:Point(OptionsFrameOkay, "RIGHT", OptionsFrameCancel, "LEFT", -4, 0)
+	end
+	if SoundOptionsFrameOkay and SoundOptionsFrameCancel then
+		SoundOptionsFrameOkay:ClearAllPoints()
+		E:Point(SoundOptionsFrameOkay, "RIGHT", SoundOptionsFrameCancel, "LEFT", -4, 0)
+	end
+	if UIOptionsFrameOkay and UIOptionsFrameCancel then
+		UIOptionsFrameOkay:ClearAllPoints()
+		E:Point(UIOptionsFrameOkay, "RIGHT", UIOptionsFrameCancel, "LEFT", -4, 0)
+	end
 
 	-- others
-	ZoneTextFrame:ClearAllPoints()
-	E:Point(ZoneTextFrame, "TOP", UIParent, 0, -128)
+	if ZoneTextFrame then
+		ZoneTextFrame:ClearAllPoints()
+		E:Point(ZoneTextFrame, "TOP", UIParent, 0, -128)
+	end
 
 	E:StripTextures(CoinPickupFrame)
 	E:SetTemplate(CoinPickupFrame, "Transparent")
@@ -244,8 +263,11 @@ local function LoadSkin()
 
 	-- Stack Split Frame
 	E:SetTemplate(StackSplitFrame, "Transparent")
-	StackSplitFrame:GetRegions():Hide()
-	StackSplitFrame:SetFrameStrata("DIALOG")
+	if StackSplitFrame then
+		local stackRegion = StackSplitFrame:GetRegions()
+		if stackRegion then stackRegion:Hide() end
+		StackSplitFrame:SetFrameStrata("DIALOG")
+	end
 
 	StackSplitFrame.bg1 = CreateFrame("Frame", nil, StackSplitFrame)
 	E:SetTemplate(StackSplitFrame.bg1, "Transparent")
@@ -259,6 +281,7 @@ local function LoadSkin()
 	S:HandleSliderFrame(OpacityFrameSlider)
 
 	-- Interface Options
+	if UIOptionsFrame then
 	UIOptionsFrame:SetParent(E.UIParent)
 	UIOptionsFrame:EnableMouse(false)
 
@@ -408,6 +431,7 @@ local function LoadSkin()
 	-- Sound Options Sliders
 	for i in SoundOptionsFrameSliders do
 		S:HandleSliderFrame(_G["SoundOptionsFrameSlider"..i])
+	end
 	end
 end
 

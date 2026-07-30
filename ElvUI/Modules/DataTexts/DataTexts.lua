@@ -87,8 +87,8 @@ function DT:SetupObjectLDB(name, obj)
 
 	local function OnEvent(self)
 		curFrame = self
-		LDB:RegisterCallback("LibDataBroker_AttributeChanged_"..name.."_text", textUpdate)
-		LDB:RegisterCallback("LibDataBroker_AttributeChanged_"..name.."_value", textUpdate)
+		LDB.RegisterCallback(DT, "LibDataBroker_AttributeChanged_"..name.."_text", textUpdate)
+		LDB.RegisterCallback(DT, "LibDataBroker_AttributeChanged_"..name.."_value", textUpdate)
 		LDB.callbacks:Fire("LibDataBroker_AttributeChanged_"..name.."_text", name, nil, obj.text, obj)
 	end
 
@@ -233,7 +233,7 @@ end
 
 function DT:LoadDataTexts()
 	self.db = E.db.datatexts
-	LDB:UnregisterAllCallbacks(self)
+	LDB.UnregisterAllCallbacks(self)
 
 	local inInstance, instanceType = IsInInstance()
 	local fontTemplate = LSM:Fetch("font", self.db.font)

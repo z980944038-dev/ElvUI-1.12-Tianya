@@ -140,8 +140,13 @@ local function LoadSkin()
 	E:Point(SendMailNameEditBox.backdrop, "BOTTOMRIGHT", 2, 0)
 	E:Point(SendMailNameEditBox, "TOPLEFT", 79, -46)
 
-	S:HandleEditBox(SendMailSubjectEditBox)
-	E:Point(SendMailSubjectEditBox.backdrop, "BOTTOMRIGHT", 2, 0)
+	-- TurtleMail replaces SendMailSubjectEditBox with a proxy table and keeps
+	-- the actual frame in MailSubjectEditBox. A proxy cannot parent a backdrop.
+	local subjectEditBox = MailSubjectEditBox or SendMailSubjectEditBox
+	S:HandleEditBox(subjectEditBox)
+	if subjectEditBox and subjectEditBox.backdrop then
+		E:Point(subjectEditBox.backdrop, "BOTTOMRIGHT", 2, 0)
+	end
 
 	S:HandleEditBox(SendMailMoneyGold)
 	S:HandleEditBox(SendMailMoneySilver)

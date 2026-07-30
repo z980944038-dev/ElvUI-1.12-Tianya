@@ -70,7 +70,7 @@ function S:HandleButton(f, strip, isDeclineButton)
 		if f.Icon then f.Icon:Hide() end
 		if not f.text then
 			f.text = f:CreateFontString(nil, "OVERLAY")
-			f.text:SetFont([[Interface\AddOns\ElvUI\media\fonts\PT_Sans_Narrow.ttf]], 16, "OUTLINE")
+			E:FontTemplate(f.text, E.media.normFont, 16, "OUTLINE")
 			f.text:SetText("x")
 			f.text:SetJustifyH("CENTER")
 			E:Point(f.text, "CENTER", f, "CENTER")
@@ -161,6 +161,7 @@ local tabs = {
 }
 
 function S:HandleTab(tab)
+	if not tab then return end
 	local name = tab:GetName()
 	for _, object in pairs(tabs) do
 		local tex = _G[name..object]
@@ -242,17 +243,23 @@ function S:HandleNextPrevButton(btn, useVertical, inverseDirection)
 end
 
 function S:HandleRotateButton(btn)
+	if not btn or not btn.GetNormalTexture then return end
 	E:SetTemplate(btn, "Default")
 	E:Size(btn, btn:GetWidth() - 14, btn:GetHeight() - 14)
 
-	btn:GetNormalTexture():SetTexCoord(0.3, 0.29, 0.3, 0.65, 0.69, 0.29, 0.69, 0.65)
-	btn:GetPushedTexture():SetTexCoord(0.3, 0.29, 0.3, 0.65, 0.69, 0.29, 0.69, 0.65)
+	local normal = btn:GetNormalTexture()
+	local pushed = btn:GetPushedTexture()
+	local highlight = btn:GetHighlightTexture()
+	if not normal then return end
 
-	btn:GetHighlightTexture():SetTexture(1, 1, 1, 0.3)
+	normal:SetTexCoord(0.3, 0.29, 0.3, 0.65, 0.69, 0.29, 0.69, 0.65)
+	if pushed then pushed:SetTexCoord(0.3, 0.29, 0.3, 0.65, 0.69, 0.29, 0.69, 0.65) end
 
-	E:SetInside(btn:GetNormalTexture())
-	btn:GetPushedTexture():SetAllPoints(btn:GetNormalTexture())
-	btn:GetHighlightTexture():SetAllPoints(btn:GetNormalTexture())
+	if highlight then highlight:SetTexture(1, 1, 1, 0.3) end
+
+	E:SetInside(normal)
+	if pushed then pushed:SetAllPoints(normal) end
+	if highlight then highlight:SetAllPoints(normal) end
 end
 
 function S:HandleEditBox(frame)
@@ -402,7 +409,7 @@ function S:HandleCloseButton(f, point, text)
 	if not text then text = "x" end
 	if not f.text then
 		f.text = f:CreateFontString(nil, "OVERLAY")
-		f.text:SetFont([[Interface\AddOns\ElvUI\Media\Fonts\PT_Sans_Narrow.ttf]], 16, "OUTLINE")
+		E:FontTemplate(f.text, E.media.normFont, 16, "OUTLINE")
 		f.text:SetText(text)
 		f.text:SetJustifyH("CENTER")
 		f.text:SetPoint("CENTER", f, "CENTER", -1, 1)

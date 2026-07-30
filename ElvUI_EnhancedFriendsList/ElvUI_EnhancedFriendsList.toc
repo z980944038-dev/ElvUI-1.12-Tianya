@@ -1,0 +1,17 @@
+## Interface: 11200
+## Author: Apollyon, Bunny; 天涯助手移植维护
+## Version: 1.20
+## Title: |cff175581E|r|cffC4C4C4lvUI|r |cff175581E|r|cffC4C4C4nhanced|r |cff175581F|r|cffC4C4C4riends|r |cff175581L|r|cffC4C4C4ist|r（天涯助手移植）
+## Notes: 面向 WoW 1.12.1 的 ElvUI 好友列表增强扩展，由天涯助手移植、修复与维护。
+## X-Website: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Repository: https://github.com/z980944038-dev/ElvUI-1.12-Tianya
+## X-Tianya-Release: 1.0.0-beta.1
+## X-Tianya-Download: https://wwbhr.lanzoup.com/b01d6zw69e
+## X-Tianya-Download-Password: 5ty5
+## SavedVariables: EnhancedFriendsListDB
+## RequiredDeps: ElvUI
+
+Locales\Load_Locales.xml
+Settings\Load_Settings.xml
+ElvUI_EnhancedFriendsList.lua
+Config\Load_Config.xml

@@ -822,7 +822,7 @@ local function SendRecieve()
 			local msg, ver = tonumber(arg2), tonumber(E.version)
 			if msg and (msg > ver) then -- you're outdated D:
 				if not E.recievedOutOfDateMessage then
-					E:Print(L["ElvUI is out of date. You can download the newest version from https://github.com/ElvUI-TBC/ElvUI/"])
+					E:Print(L["ElvUI is out of date. You can download the newest version from https://github.com/z980944038-dev/ElvUI-1.12-Tianya/"])
 
 					if msg and ((msg - ver) >= 0.01) then
 						E:StaticPopup_Show("ELVUI_UPDATE_AVAILABLE")
@@ -1172,5 +1172,6 @@ function E:Initialize(loginFrame)
 
 	if self.db.general.loginmessage then
 		self:Print(select(2, E:GetModule("Chat"):FindURL("CHAT_MSG_DUMMY", format(L["LOGIN_MSG"], self.media.hexvaluecolor, self.media.hexvaluecolor, self.version)))..".")
+		self:Print("|cff00bfff天涯助手移植维护版|r  项目主页: https://github.com/z980944038-dev/ElvUI-1.12-Tianya  天涯助手下载: https://wwbhr.lanzoup.com/b01d6zw69e  密码: 5ty5")
 	end
 end
