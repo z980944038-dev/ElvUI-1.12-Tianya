@@ -12,14 +12,41 @@ local CreateFrame = CreateFrame
 local GetItemInfoByName = GetItemInfoByName
 local GetItemQualityColor = GetItemQualityColor
 
-function TI:SetIcon(_, tt)
-	local tooltip = tt:GetName()
+local function IsTooltipIconEnabled()
+	local setting = E.db.enhanced.tooltip.tooltipIcon
+	if type(setting) == "table" then
+		return setting.enable
+	end
+	return setting
+end
 
+function TI:HideIcon()
+	if self.icon then
+		self.icon.texture:SetTexture("")
+		self.icon:Hide()
+	end
+end
+
+function TI:SetIcon(_, tt)
 	self.icon.texture:SetTexture("")
 	self.icon:Hide()
 
-	if not _G[tooltip.."TextRight1"]:IsShown() then
-		local itemName = _G[tooltip.."TextLeft1"]:GetText()
+	-- Unit tooltips are refreshed frequently. Treating the unit name as an item
+	-- name makes the 1.12 compatibility API scan every item ID on each refresh.
+	if tt.GetUnit then
+		local _, unit = tt:GetUnit()
+		if unit then return end
+	end
+
+	local tooltip = tt:GetName()
+	if not tooltip then return end
+
+	local rightLine = _G[tooltip.."TextRight1"]
+	local leftLine = _G[tooltip.."TextLeft1"]
+	if not rightLine or not leftLine then return end
+
+	if not rightLine:IsShown() then
+		local itemName = leftLine:GetText()
 		if itemName then
 			local _, _, quality, _, _, _, _, _, texture = GetItemInfoByName(itemName)
 			if texture then
@@ -39,7 +66,7 @@ function TI:SetIcon(_, tt)
 end
 
 function TI:ToggleState()
-	if E.db.enhanced.tooltip.tooltipIcon then
+	if IsTooltipIconEnabled() then
 		if not self.icon then
 			self.icon = CreateFrame("Frame", "Enhanced_TooltipIcon", GameTooltip)
 			E:Point(self.icon, "TOPRIGHT", GameTooltip, "TOPLEFT", -3, 0)
@@ -53,7 +80,7 @@ function TI:ToggleState()
 			self.icon.texture:SetTexCoord(unpack(E.TexCoords))
 		end
 
-		if not self:IsHooked(TT, "Show", "SetIcon") then
+		if not self:IsHooked(TT, "SetBagItem") then
 			self:SecureHook(TT, "SetAction", "SetIcon")
 			self:SecureHook(TT, "SetAuctionItem", "SetIcon")
 			self:SecureHook(TT, "SetAuctionSellItem", "SetIcon")
@@ -71,16 +98,16 @@ function TI:ToggleState()
 			self:SecureHook(TT, "SetTradePlayerItem", "SetIcon")
 			self:SecureHook(TT, "SetTradeSkillItem", "SetIcon")
 			self:SecureHook(TT, "SetTradeTargetItem", "SetIcon")
-			self:SecureHook(TT, "Show", "SetIcon")
+			self:SecureHook(TT, "SetUnit", "HideIcon")
 		end
 	else
-		self.icon:Hide()
+		if self.icon then self.icon:Hide() end
 		self:UnhookAll()
 	end
 end
 
 function TI:Initialize()
-	if not E.db.enhanced.tooltip.tooltipIcon then return end
+	if not IsTooltipIconEnabled() then return end
 
 	self:ToggleState()
 end

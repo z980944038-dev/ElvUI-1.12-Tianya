@@ -32,7 +32,7 @@ local _FRAMES = {}
 local OnRangeFrame
 
 local getn, tinsert, tremove = table.getn, table.insert, table.remove
-local CheckInteractDistance, UnitIsConnected = CheckInteractDistance, UnitIsConnected
+local UnitIsConnected, UnitIsVisible = UnitIsConnected, UnitIsVisible
 
 local function Update(self, event)
 	local element = self.Range
@@ -50,7 +50,10 @@ local function Update(self, event)
 	local inRange
 	local connected = UnitIsConnected(unit)
 	if(connected) then
-		inRange = CheckInteractDistance(unit, 4)
+		-- CheckInteractDistance produces UI error spam on this client when it is
+		-- polled by unit frames. UnitIsVisible is passive and is sufficient for
+		-- distinguishing nearby/visible units from unavailable ones.
+		inRange = not UnitIsVisible or UnitIsVisible(unit)
 		if(not inRange) then
 			self:SetAlpha(element.outsideAlpha)
 		else

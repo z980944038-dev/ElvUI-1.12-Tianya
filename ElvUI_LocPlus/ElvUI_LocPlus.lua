@@ -26,7 +26,10 @@ local IsControlKeyDown, IsShiftKeyDown = IsControlKeyDown, IsShiftKeyDown
 local GameTooltip, WorldMapFrame = _G["GameTooltip"], _G["WorldMapFrame"]
 
 local PLAYER, UNKNOWN, TRADE_SKILLS, LEVEL_RANGE, STATUS, HOME, CONTINENT = PLAYER, UNKNOWN, TRADE_SKILLS, LEVEL_RANGE, STATUS, HOME, CONTINENT
-local FACTION_STANDING_LABEL2, CONTESTED_TERRITORY, HELPFRAME_HOME_ISSUE3_HEADER, RAID = FACTION_STANDING_LABEL2, CONTESTED_TERRITORY, HELPFRAME_HOME_ISSUE3_HEADER, RAID
+local HOSTILE_LABEL = FACTION_STANDING_LABEL2 or "Hostile"
+local CONTESTED_LABEL = CONTESTED_TERRITORY or "Contested Territory"
+local PVP_LABEL = HELPFRAME_HOME_ISSUE3_HEADER or PVP_ENABLED or "PvP"
+local RAID_LABEL = RAID or "Raid"
 
 local left_dtp = CreateFrame("Frame", "LeftCoordDtPanel", E.UIParent)
 local right_dtp = CreateFrame("Frame", "RightCoordDtPanel", E.UIParent)
@@ -68,19 +71,19 @@ local function GetStatus(color)
 		status = L["Friendly"]
 		r, g, b = 0.1, 1, 0.1
 	elseif pvpType == "hostile" then
-		status = FACTION_STANDING_LABEL2
+		status = HOSTILE_LABEL
 		r, g, b = 1, 0.1, 0.1
 	elseif pvpType == "contested" then
-		status = CONTESTED_TERRITORY
+		status = CONTESTED_LABEL
 		r, g, b = 1, 0.7, 0.10
 	elseif pvpType == "combat" then
-		status = HELPFRAME_HOME_ISSUE3_HEADER
+		status = PVP_LABEL
 		r, g, b = 1, 0.1, 0.1
 	elseif inInstance then
 		status = L["In Instance"]
 		r, g, b = 1, 0.1, 0.1
 	else
-		status = CONTESTED_TERRITORY
+		status = CONTESTED_LABEL
 	end
 
 	statusText = format("|cff%02x%02x%02x%s|r", r*255, g*255, b*255, status)
@@ -135,7 +138,7 @@ end
 		isRaid = true
 	end
 
-	return (isPvP and "|cffff0000 "..HELPFRAME_HOME_ISSUE3_HEADER.."|r" or "")..(isRaid and "|cffff4400 "..RAID.."|r" or "")
+	return (isPvP and "|cffff0000 "..PVP_LABEL.."|r" or "")..(isRaid and "|cffff4400 "..RAID_LABEL.."|r" or "")
 
 end
 
