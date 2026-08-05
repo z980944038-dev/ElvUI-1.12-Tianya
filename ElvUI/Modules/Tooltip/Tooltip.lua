@@ -65,6 +65,7 @@ local UnitReaction = UnitReaction
 
 local targetList = {}
 local TAPPED_COLOR = {r = 0.6, g = 0.6, b = 0.6}
+local PVP_LABEL = HELPFRAME_HOME_ISSUE3_HEADER or PVP_ENABLED or "PvP"
 
 local classification = {
 	worldboss = format("|cffAF5050 %s|r", BOSS),
@@ -136,7 +137,7 @@ function TT:RemoveTrashLines(tt)
 		local tiptext = _G["GameTooltipTextLeft"..i]
 		local linetext = tiptext:GetText()
 
-		if linetext == HELPFRAME_HOME_ISSUE3_HEADER or linetext == FACTION_ALLIANCE or linetext == FACTION_HORDE then
+		if linetext == PVP_LABEL or linetext == FACTION_ALLIANCE or linetext == FACTION_HORDE then
 			tiptext:SetText(nil)
 			tiptext:Hide()
 		end
@@ -164,9 +165,9 @@ function TT:UPDATE_MOUSEOVER_UNIT(_, unit)
 		local localeClass, class = UnitClass(unit)
 		local name = UnitName(unit)
 		local guildName, guildRankName = GetGuildInfo(unit)
-		if not localeClass or not class then return end
+		if not localeClass or not class or not name then return end
 
-		color = CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[class] or RAID_CLASS_COLORS[class]
+		color = CUSTOM_CLASS_COLORS and CUSTOM_CLASS_COLORS[class] or RAID_CLASS_COLORS[class] or TAPPED_COLOR
 
 		GameTooltipTextLeft1:SetText(format("%s%s", E:RGBToHex(color.r, color.g, color.b), name))
 
@@ -198,7 +199,7 @@ function TT:UPDATE_MOUSEOVER_UNIT(_, unit)
 			local diffColor = GetQuestDifficultyColor(level)
 
 			if UnitIsPVP(unit) then
-				pvpFlag = format(" (%s)", HELPFRAME_HOME_ISSUE3_HEADER)
+				pvpFlag = " ("..PVP_LABEL..")"
 			end
 
 			levelLine:SetText(format("|cff%02x%02x%02x%s|r%s %s%s", diffColor.r * 255, diffColor.g * 255, diffColor.b * 255, level > 0 and level or "??", classification[creatureClassification] or "", creatureType or "", pvpFlag))

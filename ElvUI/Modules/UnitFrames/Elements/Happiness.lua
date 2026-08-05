@@ -8,13 +8,11 @@ local CreateFrame = CreateFrame
 function UF:Construct_Happiness(frame)
 	local HappinessIndicator = CreateFrame("Statusbar", nil, frame)
 
-	HappinessIndicator.backdrop = CreateFrame("Frame", nil, HappinessIndicator)
 	UF["statusbars"][HappinessIndicator] = true
-	E:SetTemplate(HappinessIndicator.backdrop, "Default", nil, nil, self.thinBorders, true)
-	HappinessIndicator.backdrop:SetFrameLevel(HappinessIndicator:GetFrameLevel() - 1)
-	E:SetInside(HappinessIndicator, HappinessIndicator.backdrop)
+	E:CreateBackdrop(HappinessIndicator, "Default", nil, nil, self.thinBorders, true)
 	HappinessIndicator:SetOrientation("VERTICAL")
 	HappinessIndicator:SetMinMaxValues(0, 100)
+	HappinessIndicator:SetStatusBarTexture(E.media.normTex or E.media.blankTex)
 	HappinessIndicator:SetFrameLevel(50)
 
 	HappinessIndicator.bg = HappinessIndicator:CreateTexture(nil, "BORDER")
@@ -40,22 +38,22 @@ function UF:Configure_Happiness(frame)
 			frame:EnableElement("HappinessIndicator")
 		end
 
-		HappinessIndicator.backdrop:ClearAllPoints()
+		HappinessIndicator:ClearAllPoints()
 		if db.power.enable and not frame.USE_MINI_POWERBAR and not frame.USE_INSET_POWERBAR and not frame.POWERBAR_DETACHED and not frame.USE_POWERBAR_OFFSET then
 			if frame.ORIENTATION == "RIGHT" then
-				E:Point(HappinessIndicator.backdrop, "BOTTOMRIGHT", frame.Power, "BOTTOMLEFT", -frame.BORDER + (frame.BORDER - frame.SPACING*3), -frame.BORDER)
-				E:Point(HappinessIndicator.backdrop, "TOPLEFT", frame.Health, "TOPLEFT", -frame.HAPPINESS_WIDTH, frame.BORDER)
+				E:Point(HappinessIndicator, "BOTTOMRIGHT", frame.Power, "BOTTOMLEFT", -frame.BORDER + (frame.BORDER - frame.SPACING*3), -frame.BORDER)
+				E:Point(HappinessIndicator, "TOPLEFT", frame.Health, "TOPLEFT", -frame.HAPPINESS_WIDTH, frame.BORDER)
 			else
-				E:Point(HappinessIndicator.backdrop, "BOTTOMLEFT", frame.Power, "BOTTOMRIGHT", frame.BORDER + (-frame.BORDER + frame.SPACING*3), -frame.BORDER)
-				E:Point(HappinessIndicator.backdrop, "TOPRIGHT", frame.Health, "TOPRIGHT", frame.HAPPINESS_WIDTH, frame.BORDER)
+				E:Point(HappinessIndicator, "BOTTOMLEFT", frame.Power, "BOTTOMRIGHT", frame.BORDER + (-frame.BORDER + frame.SPACING*3), -frame.BORDER)
+				E:Point(HappinessIndicator, "TOPRIGHT", frame.Health, "TOPRIGHT", frame.HAPPINESS_WIDTH, frame.BORDER)
 			end
 		else
 			if frame.ORIENTATION == "RIGHT" then
-				E:Point(HappinessIndicator.backdrop, "BOTTOMRIGHT", frame.Health, "BOTTOMLEFT", -frame.BORDER + (frame.BORDER - frame.SPACING*3), -frame.BORDER)
-				E:Point(HappinessIndicator.backdrop, "TOPLEFT", frame.Health, "TOPLEFT", -frame.HAPPINESS_WIDTH, frame.BORDER)
+				E:Point(HappinessIndicator, "BOTTOMRIGHT", frame.Health, "BOTTOMLEFT", -frame.BORDER + (frame.BORDER - frame.SPACING*3), -frame.BORDER)
+				E:Point(HappinessIndicator, "TOPLEFT", frame.Health, "TOPLEFT", -frame.HAPPINESS_WIDTH, frame.BORDER)
 			else
-				E:Point(HappinessIndicator.backdrop, "BOTTOMLEFT", frame.Health, "BOTTOMRIGHT", frame.BORDER + (-frame.BORDER + frame.SPACING*3), -frame.BORDER)
-				E:Point(HappinessIndicator.backdrop, "TOPRIGHT", frame.Health, "TOPRIGHT", frame.HAPPINESS_WIDTH, frame.BORDER)
+				E:Point(HappinessIndicator, "BOTTOMLEFT", frame.Health, "BOTTOMRIGHT", frame.BORDER + (-frame.BORDER + frame.SPACING*3), -frame.BORDER)
+				E:Point(HappinessIndicator, "TOPRIGHT", frame.Health, "TOPRIGHT", frame.HAPPINESS_WIDTH, frame.BORDER)
 			end
 		end
 	else

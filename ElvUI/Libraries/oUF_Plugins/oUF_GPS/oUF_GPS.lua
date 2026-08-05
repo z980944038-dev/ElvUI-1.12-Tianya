@@ -32,8 +32,8 @@ local GetAngle = function(unit1, unit2)
 	return -pi2 - GetPlayerFacing() - atan2(y2 - y1, x2 - x1);
 end
 
-local minThrottle = 0.02
-local numArrows, inRange, unit, GPS
+local minThrottle = 0.20
+local numArrows, unit, GPS
 local Update = function(self, elapsed)
 	if(self.elapsed and self.elapsed > (self.throttle or minThrottle)) then
 		numArrows = 0;
@@ -42,11 +42,7 @@ local Update = function(self, elapsed)
 				GPS = object.GPS;
 				unit = object.unit;
 				if(unit) then
-					if(unit and GPS.outOfRange) then
-						inRange = CheckInteractDistance(unit, 4);
-					end
-
-					if(not unit or not (UnitInParty(unit) or UnitInRaid(unit)) or UnitIsUnit(unit, "player") or not UnitIsConnected(unit) or (GPS.onMouseOver and (GetMouseFocus() ~= object)) or (GPS.outOfRange and inRange)) then
+					if(not unit or not (UnitInParty(unit) or UnitInRaid(unit)) or UnitIsUnit(unit, "player") or not UnitIsConnected(unit) or (GPS.onMouseOver and (GetMouseFocus() ~= object))) then
 						GPS:Hide()
 					else
 						local angle = GetAngle("player", unit);

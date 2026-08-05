@@ -12,10 +12,22 @@ local GetItemInfoByName = GetItemInfoByName
 local GetItemQualityColor = GetItemQualityColor
 
 function IBC:SetBorderColor(_, tt)
-	local tooltip = tt:GetName()
+	-- Never resolve unit names as item names. GetItemInfoByName performs a full
+	-- item-ID scan on a cache miss in this 1.12 client.
+	if tt.GetUnit then
+		local _, unit = tt:GetUnit()
+		if unit then return end
+	end
 
-	if not _G[tooltip.."TextRight1"]:IsShown() then
-		local itemName = _G[tooltip.."TextLeft1"]:GetText()
+	local tooltip = tt:GetName()
+	if not tooltip then return end
+
+	local rightLine = _G[tooltip.."TextRight1"]
+	local leftLine = _G[tooltip.."TextLeft1"]
+	if not rightLine or not leftLine then return end
+
+	if not rightLine:IsShown() then
+		local itemName = leftLine:GetText()
 		if itemName then
 			local _, _, quality = GetItemInfoByName(itemName)
 
@@ -28,7 +40,7 @@ end
 
 function IBC:ToggleState()
 	if E.db.enhanced.tooltip.itemQualityBorderColor then
-		if not self:IsHooked(TT, "Show", "SetIcon") then
+		if not self:IsHooked(TT, "SetBagItem") then
 			self:SecureHook(TT, "SetAction", "SetBorderColor")
 			self:SecureHook(TT, "SetAuctionItem", "SetBorderColor")
 			self:SecureHook(TT, "SetAuctionSellItem", "SetBorderColor")
@@ -47,7 +59,6 @@ function IBC:ToggleState()
 			self:SecureHook(TT, "SetTradePlayerItem", "SetBorderColor")
 			self:SecureHook(TT, "SetTradeSkillItem", "SetBorderColor")
 			self:SecureHook(TT, "SetTradeTargetItem", "SetBorderColor")
-			self:SecureHook(TT, "Show", "SetBorderColor")
 		end
 	else
 		self:UnhookAll()

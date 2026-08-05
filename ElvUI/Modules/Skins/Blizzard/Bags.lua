@@ -12,13 +12,20 @@ local GetContainerItemLink = GetContainerItemLink
 local BANK_CONTAINER = BANK_CONTAINER
 local NUM_CONTAINER_FRAMES = NUM_CONTAINER_FRAMES
 
-function S:ContainerFrame_Update()
-	local id = this:GetID()
-	local name = this:GetName()
+function S:ContainerFrame_Update(container)
+	container = container or this
+	if not container or not container.GetID or not container.GetName then return end
+
+	local name = container:GetName()
+	local size = tonumber(container.size)
+	if not name or not match(name, "^ContainerFrame%d+$") or not size then return end
+
+	local id = container:GetID()
 	local _, itemButton, itemLink, quality
 
-	for i = 1, this.size, 1 do
+	for i = 1, size, 1 do
 		itemButton = _G[name.."Item"..i]
+		if not itemButton then return end
 
 		itemLink = GetContainerItemLink(id, itemButton:GetID())
 		if itemLink then

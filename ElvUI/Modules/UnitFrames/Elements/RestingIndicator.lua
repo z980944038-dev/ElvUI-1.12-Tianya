@@ -33,6 +33,11 @@ function UF:Configure_RestingIndicator(frame)
 		if db.texture == "CUSTOM" and db.customTexture then
 			Icon:SetTexture(db.customTexture)
 			Icon:SetTexCoord(0, 1, 0, 1)
+		elseif db.texture == "RESTING" or db.texture == "RESTING1" then
+			-- The bundled custom BLPs render as a solid green square on this
+			-- client build. Use the native resting icon atlas instead.
+			Icon:SetTexture(RestingTextures.DEFAULT)
+			Icon:SetTexCoord(0, .5, 0, .421875)
 		elseif db.texture ~= "DEFAULT" and RestingTextures[db.texture] then
 			Icon:SetTexture(RestingTextures[db.texture])
 			Icon:SetTexCoord(0, 1, 0, 1)

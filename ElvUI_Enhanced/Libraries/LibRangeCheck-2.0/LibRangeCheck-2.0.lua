@@ -169,7 +169,6 @@ local UnitCanAssist = UnitCanAssist
 local UnitExists = UnitExists
 local UnitIsDeadOrGhost = UnitIsDeadOrGhost
 local tonumber = tonumber
-local CheckInteractDistance = CheckInteractDistance
 local IsSpellInRange = IsSpellInRange
 local UnitIsVisible = UnitIsVisible
 local tinsert = tinsert
@@ -185,7 +184,7 @@ local function print(text)
 end
 
 -- minRangeCheck is a function to check if spells with minimum range are really out of range, or fail due to range < minRange. See :init() for its setup
-local minRangeCheck = function(unit) return CheckInteractDistance(unit, 2) end
+local minRangeCheck = function(unit) return false end
 
 local function isTargetValid(unit)
     return UnitExists(unit) and (not UnitIsDeadOrGhost(unit))
@@ -235,12 +234,8 @@ local function createCheckerList(spellList, interactList)
             end
         end
     end
-    if (not interactList) then interactList = DefaultInteractList end
-    for index, range in pairs(interactList) do
-        addChecker(res, range, nil, function(unit)
-            if (CheckInteractDistance(unit, index)) then return true end
-        end)
-    end
+    -- Interactive distance probes are intentionally omitted. This client emits
+    -- "Out of range" UI errors for them when the datatext polls its target.
     return res
 end
 
@@ -339,13 +334,7 @@ function RangeCheck:init(forced)
         end
     end
     if (not minRangeCheck) then
-        if  (playerClass == "HUNTER" or playerRace == "Tauren") then
-            -- for hunters, use interact4 as it's safer
-            -- for Taurens interact4 is actually closer than 25yd and interact2 is closer than 8yd, so we can't use that
-            minRangeCheck = function(unit) return CheckInteractDistance(unit, 4) end
-        else
-            minRangeCheck = function(unit) return CheckInteractDistance(unit, 2) end
-        end
+        minRangeCheck = function(unit) return false end
     end
 
     local interactList = InteractLists[playerRace]
@@ -436,21 +425,6 @@ function RangeCheck:updateMeasurements()
                 self.measurements[now] = t
             end
             t.states[name]= curr
-            self.lastMeasurements[name] = curr
-        end
-    end
-    for i, v in pairs(DefaultInteractList) do
-        local name = "interact" .. i
-        local last = self.lastMeasurements[name]
-        local curr = CheckInteractDistance(unit, i) and true or false
-        if (last == nil or last ~= curr) then
-            print("### " .. tostring(name) .. ": " .. tostring(last) .. " ->  " .. tostring(curr))
-            if (t == nil) then
-                t = {}
-                t.x, t.y, t.stamp, t.states = x, y, now, {}
-                self.measurements[now] = t
-            end
-            t.states[name] = curr
             self.lastMeasurements[name] = curr
         end
     end

@@ -65,10 +65,40 @@ Engine[5] = AddOn.DF.global
 
 _G[AddOnName] = Engine
 local tcopy = table.copy
+local DEFAULT_PROFILE = "NaowhUI"
+
+local function ApplyDefaultProfile(self)
+	local characterKey = self.myname.." - "..self.myrealm
+
+	-- New characters share the existing NaowhUI profile instead of creating a
+	-- separate character profile. Preserve an explicitly selected valid profile.
+	if type(ElvDB) == "table" and type(ElvDB.profiles) == "table" and type(ElvDB.profiles[DEFAULT_PROFILE]) == "table" then
+		ElvDB.profileKeys = ElvDB.profileKeys or {}
+		local selected = ElvDB.profileKeys[characterKey]
+		if not selected or not ElvDB.profiles[selected] then
+			ElvDB.profileKeys[characterKey] = DEFAULT_PROFILE
+		end
+	end
+
+	-- Private settings remain character-specific, but mark new characters as
+	-- installed so the ElvUI setup wizard is not shown on every character.
+	ElvPrivateDB = type(ElvPrivateDB) == "table" and ElvPrivateDB or {}
+	ElvPrivateDB.profileKeys = ElvPrivateDB.profileKeys or {}
+	ElvPrivateDB.profiles = ElvPrivateDB.profiles or {}
+	local privateKey = ElvPrivateDB.profileKeys[characterKey] or characterKey
+	ElvPrivateDB.profileKeys[characterKey] = privateKey
+	ElvPrivateDB.profiles[privateKey] = ElvPrivateDB.profiles[privateKey] or {}
+	if not ElvPrivateDB.profiles[privateKey].install_complete then
+		ElvPrivateDB.profiles[privateKey].install_complete = self.version
+	end
+end
+
 function AddOn:OnInitialize()
 	if not ElvCharacterDB then
 		ElvCharacterDB = {}
 	end
+
+	ApplyDefaultProfile(self)
 
 	ElvCharacterData = nil --Depreciated
 	ElvPrivateData = nil --Depreciated
